@@ -448,3 +448,31 @@ ul.rules{grid-template-columns:1fr}
 @media (min-width:760px){.totop{right:max(24px,env(safe-area-inset-right));bottom:24px}}
 @media (prefers-reduced-motion:reduce){.totop{transition:none}}
 @media print{.totop{display:none!important}}
+
+/* Bike day alternatives: button on bike days + table on the Overview */
+.alt{font-size:12px;margin-top:2px}
+.alt summary{display:inline-flex;align-items:center;gap:4px;cursor:pointer;list-style:none;font:600 11px var(--body);color:var(--steel);border:1px solid currentColor;border-radius:999px;padding:1px 8px;user-select:none}
+.alt summary::-webkit-details-marker{display:none}
+.alt summary::before{content:"⇄"}
+.alt summary::after{content:"▾";font-size:9px}
+.alt[open] summary::after{content:"▴"}
+.alt-b{margin-top:6px;padding:7px 9px;background:rgba(255,255,255,.7);border-radius:6px;line-height:1.4}
+.alt-b b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--steel)}
+.alt-b ul{margin:3px 0 4px;padding-left:16px}
+.alt-b li{margin:1px 0}
+.alt-b a{font-size:11px;color:var(--muted)}
+.today-card .alt{font-size:14px;margin-top:2px}
+.today-card .alt summary{color:var(--paper);border-color:rgba(244,245,242,.5);font-size:12px;padding:3px 10px}
+.today-card .alt-b{background:rgba(255,255,255,.1);color:#dce8e0}
+.today-card .alt-b b{color:var(--paper)}
+.today-card .alt-b a{color:#c4ccc7}
+.tmrw .alt{display:none}
+.alt-t{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0 14px}
+.alt-t th,.alt-t td{text-align:left;vertical-align:top;padding:7px 10px 7px 0;border-bottom:1px solid var(--line)}
+.alt-t thead th{font-size:12px;text-transform:uppercase;color:var(--muted);font-weight:600}
+.alt-t tbody th{font-weight:600;white-space:nowrap}
+.alt-t small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+@media (max-width:640px){.alt-t thead{display:none}.alt-t tr{display:block;padding:8px 0;border-bottom:1px solid var(--line)}
+  .alt-t th,.alt-t td{display:block;border:0;padding:1px 0}
+  .alt-t td:nth-child(2)::before{content:"Run: ";font-weight:600}.alt-t td:nth-child(3)::before{content:"Or: ";font-weight:600}}
+@media print{.alt{display:none}}

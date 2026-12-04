@@ -26,7 +26,7 @@
 - Strength B from W19: step-downs every week (superset with calf raises), split squats 2 rounds. Stef keeps short ~20′ sessions on Mon/Wed/Fri; don't move them.
 - Stef keeps the flat speed sessions (600s/800s) in the trail block: variety prevents bore-out.
 - **Open:** the 16k block hasn't been checked against the SWAP half-marathon/marathon and 5k/10k plans yet.
-- Bad weather: easy ride → trainer at about 75% of the duration, or an easy run at half to two-thirds of the time (not next to a quality day or long run), or skip it. Intervals → ERG mode. Never turn a skipped ride into extra intensity.
+- Bike day alternatives (Dec 2026, replaces the old bad-weather rule): every bike day has an "Alternative" button, and the Overview has a table per ride type (`#bike-alt`). Wed easy ride → run ½–⅔ of the time, Z1, flat, no strides. Sat easy ride before the long run → run 30–40′ max; before a ★ long run trainer or skip. Sat bike quality → trainer ERG, or 40′ easy run, never running intervals. Sun ride after the long run → run only where the plan offers it (W20, W21, W26), else trainer or rest. Trainer ≈ 75% of the ride time. One run swap a week, none in deload weeks. Short on time: 30′ easy run, don't make up the rest. Built in `src/render.py` (`alt()`).
 
 ## Terrain
 - Keiberg (near home): ~20 m climb, ~60 s. Good for strides and short hill repeats; too short for 2.5–5′ uphill threshold reps.

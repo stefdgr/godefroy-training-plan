@@ -28,6 +28,39 @@ for i, w in enumerate(WEEKS):
         new.append(tuple(t))
     w["days"]=new
 
+# ---------- bike day alternatives (run or trainer instead of the ride) ----------
+# Rules decided Dec 2026: Wed easy ride -> run 1/2 to 2/3 of the time; Sat easy ride before the
+# long run -> max 30-40' very easy; Sat bike quality -> trainer ERG, never running intervals;
+# Sun ride after the long run -> run only where the plan offers one. No run swap in deload weeks.
+import re
+def r5(x): return int(5*round(x/5))
+def alt(k, day, week, nxt):
+    kind, title, detail, km, bike, s, key = day
+    if kind not in ("bike","bikeq"): return None
+    tr = f"Trainer {r5(bike*.75)}′ easy."
+    deload = week["tag"] in ("Deload","Recovery")
+    if kind == "bikeq":
+        return ("Bike quality", ["Trainer, same session in ERG mode.",
+                "Or run 40′ easy, flat, no intervals.", "Never as running intervals."])
+    if k == 6:
+        m = re.search(r"Or an? (.+? run)", detail)
+        if m and not deload:
+            return ("Ride after the long run", [m.group(1)[0].upper()+m.group(1)[1:]+", only if your legs feel fresh.", tr])
+        return ("Ride after the long run", [tr, "Or rest. No run today."])
+    if deload:
+        return ("Easy ride · deload week", [tr, "Or skip it. No run swap this week."])
+    if k == 5 and nxt and nxt[0] == "long":
+        if nxt and nxt[6]:
+            return ("Easy ride before a ★ long run", [tr, "Or skip it. No run: keep your legs for Sunday."])
+        return ("Easy ride before the long run", ["Run 30–40′ max, very easy, flat.", tr])
+    return ("Easy ride", [f"Run {r5(bike/2)}–{r5(bike*2/3)}′ Z1 (HR < 143), flat, no strides.", tr])
+
+def alt_html(a):
+    if not a: return ""
+    lab, opts = a
+    return (f'<details class="alt"><summary>Alternative</summary><div class="alt-b"><b>{e(lab)}</b><ul>'
+            + "".join(f"<li>{e(o)}</li>" for o in opts) + '</ul><a href="#bike-alt">One swap a week · all options</a></div></details>')
+
 # ---------- daily macros (88 kg) ----------
 # kcal = 2,800 base + run ~88 kcal/km + ride ~10 kcal/min (12 for bike quality) + 100 per fixed strength session.
 # Protein fixed at 160 g; fat 25% of kcal, never under 90 g; carbs fill the rest (they include fuel taken during the session).
@@ -109,12 +142,14 @@ for r in rows:
     for k,(kind,title,detail,km,bike,s,key) in enumerate(w["days"]):
         dd = r["start"]+dt.timedelta(days=k)
         mac = mac_html(r["mac"][k])
+        gi = (r["n"]-1)*7+k
+        altx = alt_html(alt(k, w["days"][k], w, _all[gi+1] if gi+1 < len(_all) else None))
         chips = ""
         if s: chips += f'<a class="chip str{" opt" if s=="C" else ""}" href="#strength">Strength {s}{" · optional" if s=="C" else ""}</a>'
         if key: chips += '<span class="chip key" title="Key session: don\'t swap">★ key</span>'
         days.append(f'''<li class="day {kind}" data-date="{dd.isoformat()}">
 <div class="dh"><b>{DAYN[k]}</b> <span>{dd.day}/{dd.month}</span><em>{KIND_LABEL[kind]}</em></div>
-<div class="dt">{e(title)}</div>{f'<div class="dd">{e(detail)}</div>' if detail else ''}{f'<div class="chips">{chips}</div>' if chips else ''}{mac}</li>''')
+<div class="dt">{e(title)}</div>{f'<div class="dd">{e(detail)}</div>' if detail else ''}{f'<div class="chips">{chips}</div>' if chips else ''}{altx}{mac}</li>''')
     tagcls = w["tag"].split()[0].lower().replace("→","")
     run_txt = f'{r["run"]} km' if r["n"]!=30 else '28 km + race'
     if r["n"]==18: run_txt = f'{r["run"]} km incl. race'
