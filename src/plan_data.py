@@ -153,7 +153,7 @@ dict(phase="speed", tag="Sharpen", vert="200", focus="Less volume, same intensit
   d("easy","Easy run 7 km","Z1.",7),
   d("bike","Easy ride 1.5–2 h","Z1–Z2.",bike=105),
   d("long","Long run 18 km · race pace","12 km easy, 4 km at 4:20, 2 km easy.",18,key=True)]),
-dict(phase="speed", tag="Race week", vert="—", focus="Dendermonde Loopt, Sunday 14 March. Target sub-1:10, which is 4:22/km.",
+dict(phase="speed", tag="Race week", vert="—", focus="Dendermonde Loopt, Sunday 14 March. Target sub-1:10, which is 4:22/km. One light strength session, on Monday.",
  days=[R,
   d("q","Race-pace primer","3 km warm-up, 3×5′ at 4:20 with 2′ jog, 4×30 s hills, 2 km cool-down.",10,s="A"),
   d("bike","Easy spin 45–60′","With 4×20 s spin-ups.",bike=50),
