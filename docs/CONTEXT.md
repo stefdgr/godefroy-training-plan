@@ -24,6 +24,7 @@
 - Downhill durability: the W23 (Flemish Ardennes 28 km) and W28 (27 km) long runs end with 6–8 fast, controlled descents. An Ardennes back-to-back in W24 is too far for Stef.
 - Trail block ramp: W21 and W25 Sundays default to an easy ride (W21 54 km, W25 55 km) to smooth the jump from the 16k block and give a lighter week before the recon.
 - Strength B from W19: step-downs every week (superset with calf raises), split squats 2 rounds. Stef keeps short ~20′ sessions on Mon/Wed/Fri; don't move them.
+- Strength around the 16k (6 Dec 2026): W17 (Sharpen) A Mon + B Wed, no C; W18 (race week) A Mon only.
 - Stef keeps the flat speed sessions (600s/800s) in the trail block: variety prevents bore-out.
 - **Open:** the 16k block hasn't been checked against the SWAP half-marathon/marathon and 5k/10k plans yet.
 - Bike day alternatives (Dec 2026, replaces the old bad-weather rule): every bike day has an "Alternative" button, and the Overview has a table per ride type (`#bike-alt`). Wed easy ride → run ½–⅔ of the time, Z1, flat, no strides. Sat easy ride before the long run → run 30–40′ max; before a ★ long run trainer or skip. Sat bike quality → trainer ERG, or 40′ easy run, never running intervals. Sun ride after the long run → run only where the plan offers it (W20, W21, W26), else trainer or rest. Trainer ≈ 75% of the ride time. One run swap a week, none in deload weeks. Short on time: 30′ easy run, don't make up the rest. Built in `src/render.py` (`alt()`).

@@ -15,7 +15,7 @@ def fmt(d): return f"{d.day} {d.strftime('%b')}"
 
 # strength placement: A Mon, B Wed, C Fri; exceptions per week number
 STR_DAY = {"A":0, "B":2, "C":4}
-STR_EX = {8:"AB", 13:"AB", 17:"A", 18:"A", 19:"B", **{n:"AB" for n in range(20,29)}, 29:"A", 30:""}
+STR_EX = {8:"AB", 13:"AB", 17:"AB", 18:"A", 19:"B", **{n:"AB" for n in range(20,29)}, 29:"A", 30:""}
 for i, w in enumerate(WEEKS):
     letters = STR_EX.get(i+1, "ABC")
     new=[]
